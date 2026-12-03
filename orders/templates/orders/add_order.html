@@ -1,0 +1,117 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Order | Canteen</title>
+    <link rel="stylesheet" href="{% static 'orders/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🍽</div>
+            <div>
+                <h2>Canteen<span>.</span></h2>
+                <small>MANAGEMENT SYSTEM</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU</p>
+        <a href="{% url 'dashboard' %}" class="nav-link">▦ &nbsp; Dashboard</a>
+        <a href="{% url 'add_order' %}" class="nav-link active">＋ &nbsp; Add Order</a>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Canteen Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Pages / Orders / Add New</p>
+                <h1>Add New Food Order</h1>
+            </div>
+            <div class="date-label">🍴 &nbsp; Order Management</div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <p>NEW ORDER ✨</p>
+                <h2>Let's add something delicious!</h2>
+                <span>Enter the customer and food details below.</span>
+            </div>
+            <div class="banner-icon">🍕</div>
+        </section>
+
+        <section class="form-section">
+
+            <div class="form-heading">
+                <h2>Order Information</h2>
+                <p>Fill in all the required details.</p>
+            </div>
+
+            <form method="POST" class="order-form">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="form-errors">
+                        Please correct the errors below.
+                    </div>
+                {% endif %}
+
+                <div class="form-field">
+                    <label for="{{ form.customer_name.id_for_label }}">Customer Name</label>
+                    {{ form.customer_name }}
+                    {{ form.customer_name.errors }}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.food_item.id_for_label }}">Food Item</label>
+                    {{ form.food_item }}
+                    {{ form.food_item.errors }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="{{ form.quantity.id_for_label }}">Quantity</label>
+                        {{ form.quantity }}
+                        {{ form.quantity.errors }}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.price.id_for_label }}">Price (₹)</label>
+                        {{ form.price }}
+                        {{ form.price.errors }}
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'dashboard' %}" class="cancel-btn">Cancel</a>
+                    <button type="submit" class="submit-btn">＋ Add Order</button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer>
+            © 2026 Canteen Management System. Built with Django.
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
